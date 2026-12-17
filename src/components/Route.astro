@@ -1,0 +1,49 @@
+---
+// A dash-cam style route sketch, drawn on a canvas from a seed number.
+interface Props { seed: number }
+const { seed } = Astro.props;
+---
+<canvas class="route" width="640" height="320" data-seed={seed} aria-hidden="true"></canvas>
+
+<script>
+  function drawRoutes() {
+    const cs = getComputedStyle(document.documentElement);
+    const road = cs.getPropertyValue('--road').trim();
+    const line = cs.getPropertyValue('--line').trim();
+    document.querySelectorAll<HTMLCanvasElement>('canvas.route').forEach((c) => {
+      const g = c.getContext('2d');
+      if (!g) return;
+      g.clearRect(0, 0, 640, 320);
+      g.strokeStyle = line;
+      g.lineWidth = 1;
+      for (let k = 40; k < 640; k += 40) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k, 320); g.stroke(); }
+      for (let k = 40; k < 320; k += 40) { g.beginPath(); g.moveTo(0, k); g.lineTo(640, k); g.stroke(); }
+      let s = Number(c.dataset.seed) || 1;
+      const rand = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+      const pts: [number, number][] = [];
+      let y = 100 + rand() * 140;
+      for (let px = 40; px <= 600; px += 40) {
+        y = Math.min(280, Math.max(60, y + (rand() - 0.5) * 90));
+        pts.push([px, y]);
+      }
+      g.strokeStyle = road;
+      g.lineWidth = 5;
+      g.lineCap = 'round';
+      g.lineJoin = 'round';
+      g.beginPath();
+      g.moveTo(pts[0][0], pts[0][1]);
+      for (let k = 1; k < pts.length - 1; k++) {
+        const mx = (pts[k][0] + pts[k + 1][0]) / 2;
+        const my = (pts[k][1] + pts[k + 1][1]) / 2;
+        g.quadraticCurveTo(pts[k][0], pts[k][1], mx, my);
+      }
+      const last = pts[pts.length - 1];
+      g.lineTo(last[0], last[1]);
+      g.stroke();
+      g.fillStyle = road;
+      for (const p of [pts[0], last]) { g.beginPath(); g.arc(p[0], p[1], 9, 0, Math.PI * 2); g.fill(); }
+    });
+  }
+  drawRoutes();
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawRoutes);
+</script>

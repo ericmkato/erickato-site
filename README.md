@@ -1,13 +1,57 @@
 # erickato.com
 
-Static personal brand site: **Work** (Solutions Engineering experience, SE playbook, blog) and **Play** (golf reviews, dash-cam commentary).
+Eric Kato's personal site, built with [Astro](https://astro.build) and hosted on Cloudflare Pages.
 
-## Deploy (Cloudflare Pages)
-1. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → pick this repo.
-2. Framework preset: **None**. Build command: *(leave empty)*. Output directory: `/`.
-3. After the first deploy, open **Custom domains** and add `erickato.com` and `www.erickato.com`, then add a Redirect Rule sending www to the root (301).
+- **Work:** experience, SE playbook and blog (`/`, `/blog/`)
+- **Play:** golf reviews and dash-cam episodes (`/play/`)
 
-Every push to `main` redeploys automatically.
+Every push to `main` rebuilds and publishes the site automatically.
 
-## Editing content
-Blog posts, golf reviews and dash-cam episodes live in the `posts`, `reviews` and `drives` arrays near the bottom of `index.html`.
+## Adding content
+
+All posts, reviews and episodes are Markdown files. Each folder has a `_template.md` to copy.
+
+| What | Folder | Shows up at |
+|---|---|---|
+| Blog post | `src/content/blog/` | `erickato.com/blog/<file-name>/` |
+| Golf review (course, equipment, accessory) | `src/content/golf/` | `erickato.com/golf/<file-name>/` |
+| Dash-cam episode | `src/content/drives/` | `erickato.com/drive/<file-name>/` |
+
+### Post from the GitHub website (no tools needed)
+
+1. Open the folder on github.com, open `_template.md`, and copy its contents.
+2. Go back to the folder and click **Add file → Create new file**.
+3. Name the file, for example `2027-01-my-post-title.md`. Use lowercase words and dashes. The name becomes the web address.
+4. Paste the template, fill in the fields between the `---` lines, and write the post below them.
+5. Click **Commit changes** and commit to `main`. The site updates in about a minute.
+
+Tips:
+
+- Set `draft: true` to save something without publishing it.
+- Quote any value that contains a colon, e.g. `time: "03:15"`.
+- Dash-cam videos: upload to YouTube (public or unlisted) and paste the link into `youtube:`. The player shows on the episode page.
+- Files marked `sample: true` are placeholders. They show a "Sample" badge and are hidden from search engines. Delete them when you have real content.
+
+### Edit everything else
+
+- Experience, expertise and SE playbook: `src/pages/index.astro`
+- Play page intro: `src/pages/play/index.astro`
+- Header, footer, contact details: `src/layouts/Base.astro`
+- Colors and fonts: `src/styles/global.css`
+
+## Cloudflare Pages settings
+
+Workers & Pages → erickato-site → Settings → Build:
+
+- Framework preset: **Astro**
+- Build command: `npm run build`
+- Build output directory: `dist`
+- Node version comes from `.node-version` (22)
+
+## Run it on your computer (optional)
+
+```sh
+npm install
+npm run dev      # preview at http://localhost:4321
+npm run build    # production build into dist/
+```

@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props { review: CollectionEntry<'golf'> }
+const { review } = Astro.props;
+const d = review.data;
+---
+<a class="review" href={`/golf/${review.id}/`} data-cat={d.category}>
+  <div class="top">
+    <span class="label">{d.category}</span>
+    {d.sample && <span class="sample">Sample</span>}
+  </div>
+  <h3>{d.title}</h3>
+  <p>{d.summary}</p>
+  {Object.keys(d.specs).length > 0 && (
+    <dl class="specs">
+      {Object.entries(d.specs).map(([k, v]) => (
+        <>
+          <dt>{k}</dt>
+          <dd>{v}</dd>
+        </>
+      ))}
+    </dl>
+  )}
+  {(d.liked || d.disliked) && (
+    <div class="verdict">
+      <div><span class="label">Liked</span>{d.liked}</div>
+      <div><span class="label">Didn't</span>{d.disliked}</div>
+    </div>
+  )}
+  <div class="score">
+    <b>{d.score.toFixed(1)}</b>
+    <div class="bar"><i style={`width:${d.score * 10}%`}></i></div>
+  </div>
+</a>

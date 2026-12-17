@@ -1,0 +1,39 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Route from './Route.astro';
+import { fmtMonth, seedFrom, youtubeId } from '../lib/format';
+
+interface Props { drive: CollectionEntry<'drives'> }
+const { drive } = Astro.props;
+const d = drive.data;
+const hasVideo = Boolean(youtubeId(d.youtube));
+const stats = [d.miles && `${d.miles} mi`, d.duration].filter(Boolean).join(' · ');
+---
+<a class="drive" href={`/drive/${drive.id}/`}>
+  <div class="screen">
+    <Route seed={seedFrom(drive.id)} />
+    <div class="hud"><span class="rec">REC</span><span>{stats}</span></div>
+  </div>
+  <div class="body">
+    <span class="ep">Ep. {String(d.episode).padStart(2, '0')} · {fmtMonth(d.date)} {d.sample && <span class="sample">Sample</span>}</span>
+    <h3>{d.title}</h3>
+    {d.commentary.length > 0 && (
+      <ul class="commentary">
+        {d.commentary.slice(0, 2).map((c) => (
+          <li><time>{c.time}</time>{c.line}</li>
+        ))}
+      </ul>
+    )}
+    {d.ratings.length > 0 && (
+      <div class="ratings">
+        {d.ratings.slice(0, 3).map((r) => (
+          <div><b>{r.value}</b><span>{r.label}</span></div>
+        ))}
+      </div>
+    )}
+    <div class="drive-foot">
+      <span>{hasVideo ? 'Video ready' : 'Video coming soon'}</span>
+      <span class="watch">Watch episode</span>
+    </div>
+  </div>
+</a>

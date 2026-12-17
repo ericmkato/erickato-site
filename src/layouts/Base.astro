@@ -1,0 +1,118 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  side?: 'work' | 'play';
+  noindex?: boolean;
+  ogType?: string;
+}
+
+const {
+  title,
+  description = 'Eric Kato: Solutions Engineering leader in the Bay Area. SE playbook and blog, plus golf reviews and dash-cam commentary.',
+  side = 'work',
+  noindex = false,
+  ogType = 'website',
+} = Astro.props;
+
+const fullTitle = title ? `${title} · Eric Kato` : 'Eric Kato';
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title ?? 'Eric Kato'} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Eric Kato" />
+    <meta name="twitter:card" content="summary" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Eric Kato · Blog" href="/rss.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    />
+  </head>
+  <body class={side}>
+    <div class="wrap">
+      <header class="site-header">
+        <a class="brand" href="/">Eric Kato<span>.</span></a>
+        <nav class="site-nav" aria-label="Sections">
+          {side === 'work' ? (
+            <>
+              <a href="/#experience">Experience</a>
+              <a href="/#playbook">Playbook</a>
+              <a href="/blog/" aria-current={path.startsWith('/blog') ? 'page' : undefined}>Blog</a>
+            </>
+          ) : (
+            <>
+              <a href="/play/#golf" aria-current={path.startsWith('/golf') ? 'page' : undefined}>Golf</a>
+              <a href="/play/#dash-cam" aria-current={path.startsWith('/drive') ? 'page' : undefined}>Dash cam</a>
+            </>
+          )}
+        </nav>
+        <div class="switch" role="group" aria-label="Choose a side">
+          <a href="/" aria-current={side === 'work' ? 'true' : undefined}>Work</a>
+          <a href="/play/" aria-current={side === 'play' ? 'true' : undefined}>Play</a>
+        </div>
+      </header>
+
+      <main>
+        <slot />
+      </main>
+
+      <div class="contact">
+        <div>
+          <h2>Get in touch</h2>
+          <p class="mono">SE leadership, advising, speaking, or a tee time.</p>
+        </div>
+        <div class="links">
+          <span id="addr">erickato@gmail.com</span>
+          <button type="button" id="copy-email">Copy email</button>
+          <a href="https://www.linkedin.com/in/erickato" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <footer class="site-footer mono">
+        <span>© {new Date().getFullYear()} Eric Kato</span>
+        <a href="/rss.xml">Blog RSS feed</a>
+      </footer>
+    </div>
+
+    <script>
+      const btn = document.getElementById('copy-email');
+      const addr = document.getElementById('addr');
+      btn?.addEventListener('click', () => {
+        const text = addr?.textContent ?? '';
+        const done = (label: string) => {
+          btn.textContent = label;
+          setTimeout(() => (btn.textContent = 'Copy email'), 1800);
+        };
+        navigator.clipboard.writeText(text).then(
+          () => done('Copied'),
+          () => {
+            if (addr) {
+              const r = document.createRange();
+              r.selectNodeContents(addr);
+              const sel = getSelection();
+              sel?.removeAllRanges();
+              sel?.addRange(r);
+            }
+            done('Selected');
+          },
+        );
+      });
+    </script>
+  </body>
+</html>

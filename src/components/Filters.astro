@@ -1,0 +1,34 @@
+---
+// Filter chips. `target` is a CSS selector for the items; each item carries
+// a data attribute named by `attr` (e.g. data-tag) whose value matches an option.
+interface Props {
+  label: string;
+  target: string;
+  attr: string;
+  options: { value: string; label: string }[];
+}
+const { label, target, attr, options } = Astro.props;
+---
+<div class="filters" role="group" aria-label={label} data-target={target} data-attr={attr}>
+  <button type="button" aria-pressed="true" data-f="all">All</button>
+  {options.map((o) => (
+    <button type="button" aria-pressed="false" data-f={o.value}>{o.label}</button>
+  ))}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.filters[data-target]').forEach((group) => {
+    const items = document.querySelectorAll<HTMLElement>(group.dataset.target ?? '');
+    const attr = group.dataset.attr ?? '';
+    const buttons = group.querySelectorAll<HTMLButtonElement>('button');
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        const f = b.dataset.f;
+        items.forEach((it) => {
+          it.hidden = f !== 'all' && it.dataset[attr] !== f;
+        });
+      }),
+    );
+  });
+</script>

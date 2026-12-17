@@ -1,0 +1,56 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { fmtDay } from '../../lib/format';
+
+export async function getStaticPaths() {
+  const reviews = await getCollection('golf', ({ data }) => !data.draft);
+  return reviews.map((review) => ({ params: { id: review.id }, props: { review } }));
+}
+
+const { review } = Astro.props;
+const { Content } = await render(review);
+const d = review.data;
+const hasBody = Boolean(review.body && review.body.trim());
+---
+<Base side="play" title={`${d.title} review`} description={d.summary} ogType="article" noindex={d.sample}>
+  <article class="article">
+    <a class="back" href="/play/#golf">← All golf reviews</a>
+    <header class="article-head">
+      <div class="meta">
+        <span class="label">{d.category} review</span>
+        <time class="mono" datetime={d.date.toISOString().slice(0, 10)}>{fmtDay(d.date)}</time>
+        {d.sample && <span class="sample">Sample</span>}
+      </div>
+      <h1>{d.title}</h1>
+      <p class="lead">{d.summary}</p>
+    </header>
+    <div class="article-grid">
+      <div class="prose">
+        {hasBody ? <Content /> : null}
+      </div>
+      <aside class="aside">
+        <div class="score">
+          <b>{d.score.toFixed(1)}</b>
+          <div class="bar"><i style={`width:${d.score * 10}%`}></i></div>
+        </div>
+        {Object.keys(d.specs).length > 0 && (
+          <dl class="specs">
+            {Object.entries(d.specs).map(([k, v]) => (
+              <>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </>
+            ))}
+          </dl>
+        )}
+        {(d.liked || d.disliked) && (
+          <div class="verdict">
+            <div><span class="label">Liked</span>{d.liked}</div>
+            <div><span class="label">Didn't</span>{d.disliked}</div>
+          </div>
+        )}
+      </aside>
+    </div>
+  </article>
+</Base>

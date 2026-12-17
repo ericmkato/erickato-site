@@ -1,0 +1,35 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { fmtDay } from '../../lib/format';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const url = new URL(`/blog/${post.id}/`, Astro.site).href;
+const linkedin = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+---
+<Base side="work" title={d.title} description={d.summary} ogType="article" noindex={d.sample}>
+  <article class="article">
+    <a class="back" href="/blog/">← All posts</a>
+    <header class="article-head">
+      <div class="meta">
+        <span class="label">{d.tag}</span>
+        <time class="mono" datetime={d.date.toISOString().slice(0, 10)}>{fmtDay(d.date)}</time>
+        {d.sample && <span class="sample">Sample post</span>}
+      </div>
+      <h1>{d.title}</h1>
+      <p class="lead">{d.summary}</p>
+    </header>
+    <div class="prose"><Content /></div>
+    <div class="share">
+      <span class="mono">Share this post</span>
+      <a href={linkedin} target="_blank" rel="noopener">Share on LinkedIn</a>
+    </div>
+  </article>
+</Base>

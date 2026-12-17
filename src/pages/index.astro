@@ -1,0 +1,147 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PostRow from '../components/PostRow.astro';
+import { byDateDesc } from '../lib/format';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(byDateDesc).slice(0, 3);
+
+const roles = [
+  {
+    years: '2022 — 2026', org: 'LiveRamp', place: 'San Francisco', title: 'Director, Solutions Engineering',
+    points: [
+      'Hired and led strategic, enterprise and new-logo SE teams across travel, sports and entertainment, tech, healthcare, financial services and agencies.',
+      'Supported a $44M book of business across 18 AEs, 3 RVPs and a VP.',
+      'Put SE attribution and metric-based KPIs in place to measure SE impact across the business.',
+      'Built AI applications and agents that coach, enable and personalize GTM playbooks within live deals.',
+    ],
+  },
+  {
+    years: '2021 — 2022', org: 'Amplitude', place: 'San Francisco', title: 'Director, Solutions Consulting',
+    points: [
+      'Led Enterprise and Corporate SC teams of 11, and developed a new Corporate SC leader.',
+      'Supported a $30M book of business across 32 AEs and 4 RVPs.',
+      'Launched standard processes for technical sales, hiring and SC career paths.',
+    ],
+  },
+  {
+    years: '2019 — 2021', org: 'Optimizely', place: 'San Francisco', title: 'Director, Solutions Engineering',
+    points: [
+      'Grew scope from Digital to the North America and APAC regions, covering $30M+ ACV across 30+ AEs.',
+      'Owned SE and TAM for pre- and post-sales customer management, including a CS operations center of excellence.',
+    ],
+  },
+  {
+    years: '2018 — 2019', org: 'Demandbase', place: 'San Francisco', title: 'Director, Sales Engineering',
+    points: [
+      'Promoted from Senior SE to SE Manager to Director in under two years.',
+      'Ran a 15-person pre-sales org across Strategic, Enterprise and Mid-Market, backing 60+ sellers and $70M+ in quota.',
+    ],
+  },
+  {
+    years: '2016 — 2018', org: 'Gainsight', place: 'Redwood City', title: 'Senior Solutions Consultant',
+    points: ['Led pre-sales for strategic accounts on an $8M quota and redesigned the pre-sales discovery process.'],
+  },
+  {
+    years: '2012 — 2016', org: 'Alfresco', place: 'San Mateo', title: 'Manager, Solutions Engineering · previously Senior SE',
+    points: [
+      'Doubled the SE team and managed 7 SEs across 3 sales orgs covering $11M+ in quota.',
+      "As Senior SE, covered the western US and earned President's Club (top 10%). Enablement work grew average deal size 30% and cut sales cycles 40%.",
+    ],
+  },
+  {
+    years: '2008 — 2012', org: 'IBM', place: 'Bay Area & Cleveland', title: 'Principal BPM Tech Sales',
+    points: [
+      'Led technical sales for process, rules and event management on a $55M+ quota, finishing at 200%.',
+      'BPM expert and mentor for a 200+ person sales team and a 75+ person technical sales team.',
+    ],
+    earlier: 'Earlier: Senior Solutions Engineer, Lombardi Software (acquired by IBM, 2010)',
+  },
+  {
+    years: '2003 — 2008', org: 'Oracle', place: 'Cleveland', title: 'Senior Sales Consultant',
+    points: ['Ran presentations, demos and proofs of concept for Fortune 100 companies.'],
+    earlier: 'Earlier: Senior Systems Engineer, BEA Systems (acquired by Oracle, 2008) · Solutions Consultant, Flashline (acquired by BEA, 2006)',
+  },
+];
+
+const skills = [
+  'Servant leadership', 'Consultative pre-sales', 'Hiring & talent development', 'Team building',
+  'Best practice programs', 'Scale & growth initiatives', 'AdTech', 'MarTech', 'Product analytics',
+  'Experimentation', 'Account-based marketing', 'Customer success management',
+  'Enterprise content management', 'Business process management', 'Service-oriented architecture',
+  'Solution selling', 'Pre-sales / CS operations', 'Process standardization',
+];
+
+const playbook = [
+  { key: 'discovery', title: 'Earn the demo', text: 'No demo before discovery. Know the business pain, the people who feel it, and what success looks like in their numbers.' },
+  { key: 'demo', title: 'Show three things, not thirty', text: 'Open with the outcome, show the few workflows that solve their stated pain, and stop. Every extra feature is a new objection.' },
+  { key: 'poc', title: 'No POC without exit criteria', text: 'Agree on written success criteria, a timeline and a decision date before any proof of concept starts.' },
+  { key: 'metrics', title: 'Measure SE impact', text: "Track technical win rate, stage conversion and SE attribution so the team's value shows up in the forecast, not just in anecdotes." },
+  { key: 'enablement', title: 'Make the playbook reusable', text: 'Turn what top SEs do into demo scripts, discovery guides and reference architectures the whole team can use.' },
+  { key: 'ai', title: 'Put AI in the deal, not the slide', text: 'Agents that prep account research, draft follow-ups and coach on discovery free SEs for the work only people can do.' },
+];
+---
+<Base side="work">
+  <div class="hero">
+    <div>
+      <p class="label">Solutions Engineering leader</p>
+      <h1>I build SE teams that <em>win the technical decision.</em></h1>
+      <p class="lead">
+        20+ years in customer-facing technical roles, from individual contributor to Director of Solutions
+        Engineering. I hire, coach and scale pre-sales teams across AdTech, MarTech, product analytics and
+        enterprise software, and I write about what makes them work.
+      </p>
+    </div>
+    <dl class="facts">
+      <div><dt>based in</dt><dd>Bay Area, CA</dd></div>
+      <div><dt>most recently</dt><dd>Director SE, LiveRamp</dd></div>
+      <div><dt>spaces</dt><dd>AdTech · MarTech · Analytics</dd></div>
+      <div><dt>education</dt><dd>B.S. Computer Engineering, CWRU</dd></div>
+      <div><dt>also speaks</dt><dd>Japanese (minor)</dd></div>
+    </dl>
+  </div>
+  <div class="stats">
+    <div><b>20+</b><span>years in pre-sales</span></div>
+    <div><b>95%</b><span>technical win rate</span></div>
+    <div><b>$44M</b><span>book of business supported at LiveRamp</span></div>
+    <div><b>200%</b><span>of quota at IBM BPM</span></div>
+  </div>
+
+  <section id="experience">
+    <div class="sec-head"><h2>Experience</h2><span class="mono">8 companies · 3 acquisitions</span></div>
+    <div>
+      {roles.map((r) => (
+        <div class="role">
+          <div class="mono">{r.years}</div>
+          <div>
+            <h3><span class="org">{r.org}</span> · {r.place}</h3>
+            <p class="title">{r.title}</p>
+            <ul>{r.points.map((p) => <li>{p}</li>)}</ul>
+            {r.earlier && <p class="earlier">{r.earlier}</p>}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="expertise">
+    <div class="sec-head"><h2>Expertise</h2></div>
+    <div class="skills">{skills.map((s) => <span>{s}</span>)}</div>
+  </section>
+
+  <section id="playbook">
+    <div class="sec-head"><h2>SE playbook</h2><span class="mono">practices from 20 years of technical selling</span></div>
+    <div class="practices">
+      {playbook.map((p) => (
+        <div class="practice"><code>{p.key}</code><h3>{p.title}</h3><p>{p.text}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section id="blog">
+    <div class="sec-head"><h2>Latest from the blog</h2><a class="more" href="/blog/">All posts →</a></div>
+    {posts.length > 0
+      ? <div>{posts.map((post) => <PostRow post={post} />)}</div>
+      : <p class="empty">The first post is on its way.</p>}
+  </section>
+</Base>

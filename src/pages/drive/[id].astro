@@ -1,0 +1,73 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Route from '../../components/Route.astro';
+import { fmtDay, seedFrom, youtubeId } from '../../lib/format';
+
+export async function getStaticPaths() {
+  const drives = await getCollection('drives', ({ data }) => !data.draft);
+  return drives.map((drive) => ({ params: { id: drive.id }, props: { drive } }));
+}
+
+const { drive } = Astro.props;
+const { Content } = await render(drive);
+const d = drive.data;
+const vid = youtubeId(d.youtube);
+const stats = [d.miles && `${d.miles} mi`, d.duration].filter(Boolean).join(' · ');
+const hasBody = Boolean(drive.body && drive.body.trim());
+---
+<Base side="play" title={d.title} description={d.summary} ogType="video.other" noindex={d.sample}>
+  <article class="article">
+    <a class="back" href="/play/#dash-cam">← All episodes</a>
+    <header class="article-head">
+      <div class="meta">
+        <span class="ep">Ep. {String(d.episode).padStart(2, '0')}</span>
+        <time class="mono" datetime={d.date.toISOString().slice(0, 10)}>{fmtDay(d.date)}</time>
+        {stats && <span class="mono">{stats}</span>}
+        {d.sample && <span class="sample">Sample</span>}
+      </div>
+      <h1>{d.title}</h1>
+      <p class="lead">{d.summary}</p>
+    </header>
+
+    {vid ? (
+      <div class="video">
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${vid}`}
+          title={d.title}
+          loading="lazy"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+    ) : (
+      <div class="screen episode-screen">
+        <Route seed={seedFrom(drive.id)} />
+        <div class="hud"><span class="rec">REC</span><span>Video coming soon</span></div>
+      </div>
+    )}
+
+    <div class="article-grid">
+      <div style="display:grid;gap:24px">
+        {d.commentary.length > 0 && (
+          <div style="display:grid;gap:12px">
+            <h2 style="font-size:1.4rem">Color commentary</h2>
+            <ul class="commentary">
+              {d.commentary.map((c) => <li><time>{c.time}</time>{c.line}</li>)}
+            </ul>
+          </div>
+        )}
+        {hasBody && <div class="prose"><Content /></div>}
+      </div>
+      {d.ratings.length > 0 && (
+        <aside class="aside">
+          <span class="label">Scorecard</span>
+          <div class="ratings" style="grid-template-columns:1fr">
+            {d.ratings.map((r) => <div><b>{r.value}</b><span>{r.label}</span></div>)}
+          </div>
+        </aside>
+      )}
+    </div>
+  </article>
+</Base>

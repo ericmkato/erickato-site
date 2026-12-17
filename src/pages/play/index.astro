@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ReviewCard from '../../components/ReviewCard.astro';
+import DriveCard from '../../components/DriveCard.astro';
+import Filters from '../../components/Filters.astro';
+import { byDateDesc } from '../../lib/format';
+
+const reviews = (await getCollection('golf', ({ data }) => !data.draft)).sort(byDateDesc);
+const drives = (await getCollection('drives', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.episode - a.data.episode,
+);
+const categories = [
+  { value: 'Course', label: 'Courses' },
+  { value: 'Equipment', label: 'Equipment' },
+  { value: 'Accessory', label: 'Accessories' },
+];
+---
+<Base side="play" title="Golf and dash cam" description="Eric Kato's golf course, equipment and accessory reviews, plus a dash-cam log with play-by-play commentary.">
+  <div class="hero">
+    <div>
+      <p class="label">Off the clock</p>
+      <h1>Fairways, gear, and <em>other drivers.</em></h1>
+      <p class="lead">
+        Honest reviews of golf courses, clubs and accessories, plus a dash-cam log of Bay Area driving with
+        play-by-play commentary on everyone who forgot their turn signal.
+      </p>
+    </div>
+    <dl class="facts">
+      <div><dt>home turf</dt><dd>Bay Area, CA</dd></div>
+      <div><dt>golf reviews</dt><dd>Courses · Equipment · Accessories</dd></div>
+      <div><dt>dash cam</dt><dd>Video + color commentary</dd></div>
+      <div><dt>reviews posted</dt><dd>{reviews.filter((r) => !r.data.sample).length}</dd></div>
+    </dl>
+  </div>
+
+  <section id="golf">
+    <div class="sec-head">
+      <h2>Golf reviews</h2>
+      <Filters label="Filter reviews" target=".review" attr="cat" options={categories} />
+    </div>
+    {reviews.length > 0
+      ? <div class="reviews">{reviews.map((r) => <ReviewCard review={r} />)}</div>
+      : <p class="empty">The first review is on its way.</p>}
+  </section>
+
+  <section id="dash-cam">
+    <div class="sec-head"><h2>Dash cam</h2><span class="mono">play-by-play from the driver's seat</span></div>
+    {drives.length > 0
+      ? <div class="drives">{drives.map((d) => <DriveCard drive={d} />)}</div>
+      : <p class="empty">The first episode is on its way.</p>}
+  </section>
+</Base>
