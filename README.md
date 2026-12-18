@@ -45,7 +45,7 @@ The site runs as a Cloudflare Worker that serves static files. `wrangler.jsonc` 
 
 Workers & Pages → erickato-site → Settings → Build:
 
-- Build command: `npm run build`
+- Build command: leave empty (`wrangler.jsonc` runs `npm run build` before each deploy)
 - Deploy command: `npx wrangler deploy`
 - Root directory: leave empty
 - Node version comes from `.node-version` (22)
