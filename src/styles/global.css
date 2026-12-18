@@ -156,6 +156,7 @@ canvas.route { display: block; width: 100%; aspect-ratio: 16 / 8; max-width: 100
 .back { font-weight: 600; text-decoration: none; font-size: .92rem; }
 .back:hover { text-decoration: underline; }
 .article-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; }
+.article-solo { max-width: 360px; }
 .aside { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: grid; gap: 16px; }
 .aside .score { margin-top: 0; padding-top: 0; border-top: 0; }
 .aside .score b { font-size: 2.4rem; }

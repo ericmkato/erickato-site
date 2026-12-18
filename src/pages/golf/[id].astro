@@ -25,10 +25,8 @@ const hasBody = Boolean(review.body && review.body.trim());
       <h1>{d.title}</h1>
       <p class="lead">{d.summary}</p>
     </header>
-    <div class="article-grid">
-      <div class="prose">
-        {hasBody ? <Content /> : null}
-      </div>
+    <div class={hasBody ? 'article-grid' : 'article-solo'}>
+      {hasBody && <div class="prose"><Content /></div>}
       <aside class="aside">
         <div class="score">
           <b>{d.score.toFixed(1)}</b>
