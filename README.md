@@ -39,13 +39,15 @@ Tips:
 - Header, footer, contact details: `src/layouts/Base.astro`
 - Colors and fonts: `src/styles/global.css`
 
-## Cloudflare Pages settings
+## Cloudflare settings
+
+The site runs as a Cloudflare Worker that serves static files. `wrangler.jsonc` tells Cloudflare to serve the `dist` folder that Astro builds.
 
 Workers & Pages → erickato-site → Settings → Build:
 
-- Framework preset: **Astro**
 - Build command: `npm run build`
-- Build output directory: `dist`
+- Deploy command: `npx wrangler deploy`
+- Root directory: leave empty
 - Node version comes from `.node-version` (22)
 
 ## Run it on your computer (optional)
