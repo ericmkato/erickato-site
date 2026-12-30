@@ -4,7 +4,7 @@ title: "Five things I’d tell anyone searching for a job right now"
 date: 2026-12-30          # YYYY-MM-DD
 tag: Career           # one topic; the blog's filter chips are built from these
 summary: "Career search POV and advice in a competitive market."
-draft: true              # true = saved here but not published
+draft: false              # true = saved here but not published
 ---
 
 I’ve been the hiring manager looking at a crowded applicant pool. This year, I’ve been one of the applicants.
