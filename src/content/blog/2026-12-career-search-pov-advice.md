@@ -66,6 +66,6 @@ Someone interviewing between meetings has a hard time matching that.
 ## You’re not doing this alone
 The search is hard, and I have a lot of empathy for anyone going through it. Stay positive, stay motivated, and stay committed to the journey.
 
-If you’re in the middle of a search, I’m happy to help. Message me if you’d like a second set of eyes on your resume or outreach note, if you want more details on how I used AI or refined my search process, or just want to compare notes with someone who gets it.
+If you’re in the middle of a search, I’m happy to help. Message me if you'd like a second set of eyes on your resume or outreach note, want more details on how I used AI or refined my search process, or just want to compare notes with someone who gets it.
 
 Good luck, and happy searching.
