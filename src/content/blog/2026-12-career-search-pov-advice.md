@@ -5,7 +5,7 @@ date: 2026-12-30          # YYYY-MM-DD
 tag: Career           # one topic; the blog's filter chips are built from these
 summary: "Career search POV and advice in a competitive market."
 draft: false              # true = saved here but not published
-image: "/images/blog/job-search-desk.jpg"
+image: "/images/blog/career-search-preview.png"
 imageAlt: "Five things Title Image"
 ---
 
