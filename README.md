@@ -32,6 +32,24 @@ Tips:
 - Dash-cam videos: upload to YouTube (public or unlisted) and paste the link into `youtube:`. The player shows on the episode page.
 - Files marked `sample: true` are placeholders. They show a "Sample" badge and are hidden from search engines. Delete them when you have real content.
 
+### Images and link previews
+
+Every page shares a link preview (the picture LinkedIn, Slack and texts show). Pages without their own image use `public/images/og-default.png`.
+
+To give a post, review or episode its own image:
+
+1. On github.com, open `public/images/blog/` (or `golf/`, `drives/`), click **Add file → Upload files**, and upload the photo. Use lowercase file names with dashes, like `job-search-desk.jpg`. A 1200x630 JPG or PNG works best.
+2. In the post's Markdown file, add these lines between the `---` lines:
+
+   ```yaml
+   image: "/images/blog/job-search-desk.jpg"
+   imageAlt: "A short description of the photo"
+   ```
+
+The image appears at the top of the page and in link previews. A full `https://` image link works too. Dash-cam episodes with a YouTube link use the video's thumbnail when no image is set.
+
+LinkedIn caches previews. After changing an image, paste the post's address into https://www.linkedin.com/post-inspector/ to refresh it.
+
 ### Edit everything else
 
 - Experience, expertise and SE playbook: `src/pages/index.astro`

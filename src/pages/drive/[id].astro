@@ -15,8 +15,9 @@ const d = drive.data;
 const vid = youtubeId(d.youtube);
 const stats = [d.miles && `${d.miles} mi`, d.duration].filter(Boolean).join(' · ');
 const hasBody = Boolean(drive.body && drive.body.trim());
+const shareImage = d.image || (vid ? `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` : undefined);
 ---
-<Base side="play" title={d.title} description={d.summary} ogType="video.other" noindex={d.sample}>
+<Base side="play" title={d.title} description={d.summary} ogType="video.other" noindex={d.sample} image={shareImage} imageAlt={d.imageAlt}>
   <article class="article">
     <a class="back" href="/play/#dash-cam">← All episodes</a>
     <header class="article-head">

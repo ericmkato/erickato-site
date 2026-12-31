@@ -14,7 +14,7 @@ const d = post.data;
 const url = new URL(`/blog/${post.id}/`, Astro.site).href;
 const linkedin = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
 ---
-<Base side="work" title={d.title} description={d.summary} ogType="article" noindex={d.sample}>
+<Base side="work" title={d.title} description={d.summary} ogType="article" noindex={d.sample} image={d.image} imageAlt={d.imageAlt}>
   <article class="article">
     <a class="back" href="/blog/">← All posts</a>
     <header class="article-head">
@@ -26,6 +26,7 @@ const linkedin = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeUR
       <h1>{d.title}</h1>
       <p class="lead">{d.summary}</p>
     </header>
+    {d.image && <img class="article-image" src={d.image} alt={d.imageAlt ?? ''} />}
     <div class="prose"><Content /></div>
     <div class="share">
       <span class="mono">Share this post</span>

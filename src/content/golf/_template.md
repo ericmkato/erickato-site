@@ -13,6 +13,8 @@ specs:                    # any label: value pairs you like, shown in this order
   Green fee: "$85 wkd"
 liked: "What you liked"
 disliked: "What you didn't"
+# image: "/images/golf/course-photo.jpg"   # optional: remove the "# " to use it
+# imageAlt: "Describe the image"
 draft: false
 ---
 

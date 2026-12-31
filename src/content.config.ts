@@ -11,6 +11,8 @@ const blog = defineCollection({
     date: z.coerce.date(),
     tag: z.string(),
     summary: z.string(),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
     draft: z.boolean().default(false),
     sample: z.boolean().default(false),
   }),
@@ -27,6 +29,8 @@ const golf = defineCollection({
     specs: z.record(z.string(), z.coerce.string()).default({}),
     liked: z.string().default(''),
     disliked: z.string().default(''),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
     draft: z.boolean().default(false),
     sample: z.boolean().default(false),
   }),
@@ -48,6 +52,8 @@ const drives = defineCollection({
     ratings: z
       .array(z.object({ value: z.coerce.string(), label: z.string() }))
       .default([]),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
     draft: z.boolean().default(false),
     sample: z.boolean().default(false),
   }),

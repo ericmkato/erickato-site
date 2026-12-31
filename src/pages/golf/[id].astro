@@ -13,7 +13,7 @@ const { Content } = await render(review);
 const d = review.data;
 const hasBody = Boolean(review.body && review.body.trim());
 ---
-<Base side="play" title={`${d.title} review`} description={d.summary} ogType="article" noindex={d.sample}>
+<Base side="play" title={`${d.title} review`} description={d.summary} ogType="article" noindex={d.sample} image={d.image} imageAlt={d.imageAlt}>
   <article class="article">
     <a class="back" href="/play/#golf">← All golf reviews</a>
     <header class="article-head">
@@ -25,6 +25,7 @@ const hasBody = Boolean(review.body && review.body.trim());
       <h1>{d.title}</h1>
       <p class="lead">{d.summary}</p>
     </header>
+    {d.image && <img class="article-image" src={d.image} alt={d.imageAlt ?? ''} />}
     <div class={hasBody ? 'article-grid' : 'article-solo'}>
       {hasBody && <div class="prose"><Content /></div>}
       <aside class="aside">

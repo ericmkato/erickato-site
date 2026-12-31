@@ -7,6 +7,8 @@ interface Props {
   side?: 'work' | 'play';
   noindex?: boolean;
   ogType?: string;
+  image?: string;
+  imageAlt?: string;
 }
 
 const {
@@ -15,11 +17,16 @@ const {
   side = 'work',
   noindex = false,
   ogType = 'website',
+  image,
+  imageAlt,
 } = Astro.props;
 
 const fullTitle = title ? `${title} · Eric Kato` : 'Eric Kato';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const path = Astro.url.pathname;
+// Link-preview image: the page's own image, or the site default. Works with /images/... paths or full URLs.
+const ogImage = new URL(image || '/images/og-default.png', Astro.site).href;
+const ogImageAlt = image ? (imageAlt ?? title ?? 'Eric Kato') : 'Eric Kato, Solutions Engineering leader';
 ---
 <!doctype html>
 <html lang="en">
@@ -34,7 +41,10 @@ const path = Astro.url.pathname;
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="Eric Kato" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="Eric Kato · Blog" href="/rss.xml" />

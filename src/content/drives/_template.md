@@ -20,6 +20,9 @@ ratings:                  # up to three joke stats work best on the card
     label: "merge chaos"
   - value: "1"
     label: "near-miss"
+# image: "/images/drives/episode-photo.jpg"   # optional: remove the "# " to use it
+# Optional: leave out to use the YouTube thumbnail
+# imageAlt: "Describe the image"
 draft: false
 ---
 
